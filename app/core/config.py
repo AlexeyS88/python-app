@@ -27,7 +27,11 @@ def get_settings() -> Settings:
         redis_url=f"redis://default:{redis_pass}@{redis_host}:6379/0",
         cache_ttl_seconds=3600,
         cache_task_key="cache:tasks_list",
-        cors_allowed_origin=[f"http://localhost:{app_port}"]
+        cors_allowed_origin=[
+            f"http://localhost:{app_port}",
+            "https://localhost",
+            "*"
+        ]
     )
 
 settings = get_settings()

@@ -37,7 +37,7 @@ jobs:
           RABBITMQ_DEFAULT_USER: ${{ secrets.RABBITMQ_DEFAULT_USER }}
           RABBITMQ_DEFAULT_PASS: ${{ secrets.RABBITMQ_DEFAULT_PASS }}
           REDIS_PASSWORD: ${{ secrets.REDIS_PASSWORD }}
-          APP_IMAGE: ${{ secrets.DOCKERHUB_USERNAME}}/fast-api-prod:latest
+          APP_IMAGE: ${{ secrets.DOCKERHUB_USERNAME}}/fastapi-prod:latest
           APP_PUBLIC_PORT: ${{secrets.APP_PUBLIC_PORT}}
         run: |
           mkdir -p ~/.ssh

@@ -7,13 +7,13 @@ from app.rabbitmq import ORDER_ROUTING_KEY, publish_json
 from app.schemas.task import TaskCreateSchema, TaskSchema, TaskUpdateSchema
 from app.services.task import TaskNotFound, TaskService
 
-router = APIRouter(prefix="/tasks")
+router = APIRouter(prefix="/api")
 
 @router.get("/hello-world")
 def read_base_page() -> dict[str, str]:
     return {"message": "Hello World!"}
 
-@router.get("")
+@router.get("/tasks")
 def read_tasks(task_service: TaskService = Depends(get_task_service)) -> list[TaskSchema]:
     return task_service.list_tasks()
 
