@@ -25,7 +25,7 @@ jobs:
           APP_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/fastapi-test:0.4
           CONTAINER_NAME: fastapi-test
         run: |
-          docker build -f app.Dockerfile -t "$APP_IMAGE" .
+          docker build -f app/Dockerfile -t "$APP_IMAGE" app
           docker tag "$APP_IMAGE" "${DOCKERHUB_USERNAME}/fastapi-test:latest"
           docker push "$APP_IMAGE"
           docker push "${DOCKERHUB_USERNAME}/fastapi-test:latest"
